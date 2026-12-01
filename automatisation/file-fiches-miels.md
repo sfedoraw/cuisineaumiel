@@ -11,7 +11,7 @@ L'ordre privilégie les miels les plus recherchés en France, puis les appellati
 - [x] miel-de-manuka : Miel de mānuka (Nouvelle-Zélande, définition officielle MPI 2017) (publiée le 2026-11-20)
 - [x] miel-d-alsace : Miel d'Alsace (IGP 2005, six variétés) (publiée le 2026-11-24)
 - [x] miel-des-cevennes : Miel des Cévennes (IGP 2015) (publiée le 2026-11-27)
-- [ ] miel-d-eucalyptus : Miel d'eucalyptus
+- [x] miel-d-eucalyptus : Miel d'eucalyptus (publiée le 2026-12-01)
 - [ ] miel-de-bourdaine : Miel de bourdaine
 - [ ] miel-de-pissenlit : Miel de pissenlit
 - [ ] miel-de-foret : Miel de forêt (miellats de chêne, épicéa, pin)
