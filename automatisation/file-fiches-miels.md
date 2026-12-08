@@ -13,7 +13,7 @@ L'ordre privilégie les miels les plus recherchés en France, puis les appellati
 - [x] miel-des-cevennes : Miel des Cévennes (IGP 2015) (publiée le 2026-11-27)
 - [x] miel-d-eucalyptus : Miel d'eucalyptus (publiée le 2026-12-01)
 - [x] miel-de-bourdaine : Miel de bourdaine (publiée le 2026-12-04)
-- [ ] miel-de-pissenlit : Miel de pissenlit
+- [x] miel-de-pissenlit : Miel de pissenlit (publiée le 2026-12-08)
 - [ ] miel-de-foret : Miel de forêt (miellats de chêne, épicéa, pin)
 - [ ] miel-de-trefle : Miel de trèfle
 - [ ] miel-de-rhododendron : Miel de rhododendron (montagne)
