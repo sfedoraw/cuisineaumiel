@@ -14,7 +14,7 @@ L'ordre privilégie les miels les plus recherchés en France, puis les appellati
 - [x] miel-d-eucalyptus : Miel d'eucalyptus (publiée le 2026-12-01)
 - [x] miel-de-bourdaine : Miel de bourdaine (publiée le 2026-12-04)
 - [x] miel-de-pissenlit : Miel de pissenlit (publiée le 2026-12-08)
-- [ ] miel-de-foret : Miel de forêt (miellats de chêne, épicéa, pin)
+- [x] miel-de-foret : Miel de forêt (miellats de chêne, épicéa, pin) (publiée le 2026-12-11)
 - [ ] miel-de-trefle : Miel de trèfle
 - [ ] miel-de-rhododendron : Miel de rhododendron (montagne)
 - [ ] miel-de-ronce : Miel de ronce

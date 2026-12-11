@@ -410,7 +410,8 @@
 "lon": 14.85,
 "lat": 45.6,
 "annee": 2011,
-"plante": "Miel de forêt"
+"plante": "Miel de forêt",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Slovenski med",
@@ -503,7 +504,8 @@
 "lon": 27.6,
 "lat": 42.05,
 "annee": 2019,
-"plante": "Miellat"
+"plante": "Miellat",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Med z Bardejova",
@@ -544,7 +546,8 @@
 "statut": "publiée",
 "lon": 28.4,
 "lat": 37.2,
-"plante": "Pin (miellat)"
+"plante": "Pin (miellat)",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Marmaris Çam Balı",
@@ -554,7 +557,8 @@
 "statut": "demande",
 "lon": 28.27,
 "lat": 36.85,
-"plante": "Pin (miellat)"
+"plante": "Pin (miellat)",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Ardahan Çiçek Balı",
@@ -1849,7 +1853,8 @@
 "AL",
 "E"
 ],
-"type": "miellat"
+"type": "miellat",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Chêne et feuillus (miellat)",
@@ -1863,7 +1868,8 @@
 "FS",
 "EE"
 ],
-"type": "miellat"
+"type": "miellat",
+"fiche": "miel-de-foret"
 },
 {
 "nom": "Metcalfa (miellat)",
@@ -1873,7 +1879,8 @@
 "F",
 "SLO"
 ],
-"type": "miellat"
+"type": "miellat",
+"fiche": "miel-de-foret"
 }
 ],
 "monde": [
