@@ -1745,7 +1745,8 @@
 "pays": [
 "I"
 ],
-"type": "fleurs"
+"type": "fleurs",
+"fiche": "miel-de-trefle"
 },
 {
 "nom": "Trèfle incarnat",
@@ -1755,7 +1756,8 @@
 "F",
 "EE"
 ],
-"type": "fleurs"
+"type": "fleurs",
+"fiche": "miel-de-trefle"
 },
 {
 "nom": "Trèfle violet",
@@ -1769,7 +1771,8 @@
 "F",
 "FS"
 ],
-"type": "fleurs"
+"type": "fleurs",
+"fiche": "miel-de-trefle"
 },
 {
 "nom": "Trèfle blanc",
@@ -1789,7 +1792,8 @@
 "I",
 "GR"
 ],
-"type": "fleurs"
+"type": "fleurs",
+"fiche": "miel-de-trefle"
 },
 {
 "nom": "Airelle rouge",
@@ -2063,7 +2067,8 @@
 "src": [
 "National Honey Board (États-Unis)",
 "https://honey.com/about-honey/honey-varietals"
-]
+],
+"fiche": "miel-de-trefle"
 },
 {
 "nom": "Miel de myrtille",
