@@ -17,7 +17,7 @@ L'ordre privilégie les miels les plus recherchés en France, puis les appellati
 - [x] miel-de-foret : Miel de forêt (miellats de chêne, épicéa, pin) (publiée le 2026-12-11)
 - [x] miel-de-trefle : Miel de trèfle (publiée le 2026-12-15)
 - [x] miel-de-rhododendron : Miel de rhododendron (montagne) (publiée le 2026-12-18)
-- [ ] miel-de-ronce : Miel de ronce
+- [x] miel-de-ronce : Miel de ronce (publiée le 2026-12-22)
 - [ ] miel-des-landes : Miel des Landes (IGP 2026)
 - [ ] miel-de-lierre : Miel de lierre
 - [ ] miel-de-luzerne : Miel de luzerne
