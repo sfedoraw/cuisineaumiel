@@ -1,6 +1,6 @@
 ---
 titre: "Hydromel : qu'est-ce que c'est et comment le choisir pour les fêtes ?"
-resume: Sec, moelleux, mélomel, chouchen… Ce qu'est vraiment l'hydromel, comment on le fabrique, comment lire son étiquette et le servir pendant les fêtes.
+resume: Sec, moelleux, mélomel, chouchen… Ce qu'est vraiment l'hydromel, comment on le fabrique, comment lire son étiquette et bien le servir pendant les fêtes.
 date: 2026-12-23
 rubrique: Dossier
 photo: 1704717743799-02ac684a64f5
