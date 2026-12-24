@@ -1,0 +1,69 @@
+# Fusionne toute seule une mise à jour proposée par Dependabot quand :
+#  - les « Vérifications » (construction complète du site) sont passées,
+#  - la PR vient de Dependabot et personne d'autre n'y a touché,
+#  - toutes les mises à jour sont mineures ou des correctifs (pas de changement majeur).
+# L hébergeur met alors le site en ligne ; si la construction y échouait, l'ancienne
+# version resterait en ligne. Les mises à jour majeures restent ouvertes pour relecture.
+name: Mises à jour automatiques
+
+on:
+  workflow_run:
+    workflows: [Vérifications]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mises-a-jour-auto
+  cancel-in-progress: false
+
+jobs:
+  fusionner:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCHE: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      # Aucun code de la PR n'est récupéré ni lancé ici : on ne lit que GitHub.
+      - name: Vérifier puis fusionner
+        run: |
+          set -euo pipefail
+          case "$BRANCHE" in dependabot/*) ;; *) echo "Branche $BRANCHE : pas Dependabot."; exit 0 ;; esac
+          PR=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$BRANCHE" --jq '.[0].number // empty')
+          [ -n "$PR" ] || { echo "Pas de PR ouverte pour $BRANCHE."; exit 0; }
+          gh api "repos/$REPO/pulls/$PR" > pr.json
+          [ "$(jq -r .user.login pr.json)" = 'dependabot[bot]' ] || { echo "PR #$PR : auteur inattendu."; exit 0; }
+          [ "$(jq -r .base.ref pr.json)" = main ] || { echo "PR #$PR : ne vise pas main."; exit 0; }
+          [ "$(jq -r .head.sha pr.json)" = "$SHA" ] || { echo "PR #$PR : modifiée depuis les vérifications, on attend les suivantes."; exit 0; }
+
+          gh api "repos/$REPO/pulls/$PR/commits?per_page=100" > commits.json
+          AUTRES=$(jq '[.[] | select(.author.login != "dependabot[bot]")] | length' commits.json)
+          [ "$AUTRES" = 0 ] || { echo "PR #$PR : quelqu'un d'autre y a ajouté des commits, relecture manuelle."; exit 0; }
+
+          # Dependabot écrit dans chaque commit la liste des dépendances et le type de mise à jour.
+          MESSAGES=$(jq -r '.[].commit.message' commits.json)
+          NOMS=$(grep -c 'dependency-name:' <<<"$MESSAGES" || true)
+          TYPES=$(grep -o 'update-type: version-update:semver-[a-z]*' <<<"$MESSAGES" | sort | uniq -c || true)
+          echo "Dépendances : $NOMS"; echo "$TYPES"
+          MINEURES=$(grep -cE 'update-type: version-update:semver-(minor|patch)$' <<<"$MESSAGES" || true)
+          if [ "$NOMS" -gt 0 ] && [ "$MINEURES" = "$NOMS" ]; then
+            gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" --jq .message
+            echo "::notice::PR #$PR fusionnée : mises à jour mineures, vérifications passées."
+          else
+            MARQUE='<!-- maj-majeure -->'
+            if ! gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq '.[].body' | grep -qF "$MARQUE"; then
+              gh api "repos/$REPO/issues/$PR/comments" -f body="$MARQUE
+          Mise à jour **majeure** (ou de type inconnu) : les vérifications passent, mais elle n'est pas fusionnée automatiquement. Elle attend une relecture." > /dev/null
+            fi
+            echo "::notice::PR #$PR laissée ouverte : mise à jour majeure, relecture nécessaire."
+          fi
