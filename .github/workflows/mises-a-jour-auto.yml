@@ -1,7 +1,8 @@
 # Fusionne toute seule une mise à jour proposée par Dependabot quand :
 #  - les « Vérifications » (construction complète du site) sont passées,
 #  - la PR vient de Dependabot et personne d'autre n'y a touché,
-#  - toutes les mises à jour sont mineures ou des correctifs (pas de changement majeur).
+#  - toutes les mises à jour sont mineures ou des correctifs (pas de changement majeur),
+#    y compris les correctifs de sécurité (dont Dependabot n'indique pas le type).
 # L hébergeur met alors le site en ligne ; si la construction y échouait, l'ancienne
 # version resterait en ligne. Les mises à jour majeures restent ouvertes pour relecture.
 name: Mises à jour automatiques
@@ -52,13 +53,23 @@ jobs:
           AUTRES=$(jq '[.[] | select(.author.login != "dependabot[bot]")] | length' commits.json)
           [ "$AUTRES" = 0 ] || { echo "PR #$PR : quelqu'un d'autre y a ajouté des commits, relecture manuelle."; exit 0; }
 
-          # Dependabot écrit dans chaque commit la liste des dépendances et le type de mise à jour.
+          # Dependabot écrit dans chaque commit la liste des dépendances et, sauf pour les correctifs
+          # de sécurité, le type de mise à jour. À défaut, on compare les versions « from X to Y ».
           MESSAGES=$(jq -r '.[].commit.message' commits.json)
           NOMS=$(grep -c 'dependency-name:' <<<"$MESSAGES" || true)
-          TYPES=$(grep -o 'update-type: version-update:semver-[a-z]*' <<<"$MESSAGES" | sort | uniq -c || true)
-          echo "Dépendances : $NOMS"; echo "$TYPES"
-          MINEURES=$(grep -cE 'update-type: version-update:semver-(minor|patch)$' <<<"$MESSAGES" || true)
-          if [ "$NOMS" -gt 0 ] && [ "$MINEURES" = "$NOMS" ]; then
+          MAJEURES=$(grep -cE 'update-type: version-update:semver-major' <<<"$MESSAGES" || true)
+          PAIRES=$(grep -oE 'from v?[0-9]+(\.[0-9]+)*[^ ]* to v?[0-9]+(\.[0-9]+)*' <<<"$MESSAGES" | sort -u || true)
+          echo "Dépendances : $NOMS"; echo "$PAIRES"
+          MINEURES=0; INCONNUES=0
+          while read -r _ A _ B; do
+            [ -n "$A" ] || continue
+            A=${A#v}; B=${B#v}
+            AM=${A%%.*}; BM=${B%%.*}; AR=${A#*.}; BR=${B#*.}; An=${AR%%.*}; Bn=${BR%%.*}
+            if [ "$AM" != "$BM" ] || { [ "$AM" = 0 ] && [ "$An" != "$Bn" ]; }; then MAJEURES=$((MAJEURES+1)); else MINEURES=$((MINEURES+1)); fi
+          done <<<"$PAIRES"
+          [ "$MINEURES" -ge "$NOMS" ] || INCONNUES=1
+          echo "Mineures : $MINEURES, majeures : $MAJEURES"
+          if [ "$NOMS" -gt 0 ] && [ "$MAJEURES" = 0 ] && [ "$INCONNUES" = 0 ]; then
             gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" --jq .message
             echo "::notice::PR #$PR fusionnée : mises à jour mineures, vérifications passées."
           else
