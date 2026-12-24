@@ -1,0 +1,20 @@
+# Mises à jour automatiques (règle de Samuel du 24/12/2026) : Dependabot les propose chaque lundi ;
+# « Mises à jour automatiques » fusionne seules les mineures et correctifs dont les Vérifications passent.
+# Les mises à jour majeures attendent une relecture. Délai de 5 jours après une sortie (paquets piégés).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: 'Mise à jour'
+    groups:
+      mineures:
+        update-types: [minor, patch]

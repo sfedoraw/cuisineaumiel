@@ -1,0 +1,24 @@
+# Construit le site à chaque proposition de modification (dont les mises à jour Dependabot).
+# Si la construction échoue, rien n'est fusionné ni mis en ligne.
+name: Vérifications
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node build.js
