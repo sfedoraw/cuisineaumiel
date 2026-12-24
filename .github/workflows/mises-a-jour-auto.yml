@@ -15,8 +15,10 @@ permissions:
   contents: write
   pull-requests: write
 
+# Une file par proposition : sinon, quand Dependabot en ouvre plusieurs d'un coup,
+# GitHub annule celles qui attendent et elles ne seraient jamais fusionnées.
 concurrency:
-  group: mises-a-jour-auto
+  group: mises-a-jour-auto-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 
 jobs:
