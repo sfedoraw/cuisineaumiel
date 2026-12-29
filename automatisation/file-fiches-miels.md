@@ -19,7 +19,7 @@ L'ordre privilégie les miels les plus recherchés en France, puis les appellati
 - [x] miel-de-rhododendron : Miel de rhododendron (montagne) (publiée le 2026-12-18)
 - [x] miel-de-ronce : Miel de ronce (publiée le 2026-12-22)
 - [x] miel-des-landes : Miel des Landes (IGP 2026) (publiée le 2026-12-25)
-- [ ] miel-de-lierre : Miel de lierre
+- [x] miel-de-lierre : Miel de lierre (publiée le 2026-12-29)
 - [ ] miel-de-luzerne : Miel de luzerne
 - [ ] miel-de-sainfoin : Miel de sainfoin
 - [ ] miel-de-phacelie : Miel de phacélie
