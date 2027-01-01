@@ -1309,7 +1309,8 @@
 "D",
 "FS"
 ],
-"type": "fleurs"
+"type": "fleurs",
+"fiche": "miel-de-luzerne"
 },
 {
 "nom": "Menthe",
@@ -2056,7 +2057,8 @@
 "src": [
 "National Honey Board (États-Unis)",
 "https://honey.com/about-honey/honey-varietals"
-]
+],
+"fiche": "miel-de-luzerne"
 },
 {
 "nom": "Miel de trèfle",
